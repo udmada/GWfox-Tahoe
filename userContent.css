@@ -26,7 +26,6 @@
     ) !important;
     --newtab-background-color-secondary: transparent !important;
     --background-color-overlay: transparent !important;
-    --background-color-box: transparent !important;
     --focus-outline-color: light-dark(
       color-mix(in oklch, AccentColor 55%, transparent),
       color-mix(in oklch, AccentColor 45%, oklch(45% 0 0))
@@ -72,8 +71,12 @@
     --brand-color-accent-hover: var(--color-accent-primary-hover) !important;
     --brand-color-accent-active: var(--color-accent-primary-active) !important;
     --newtab-primary-action-background: var(--color-accent-primary) !important;
+    --button-background-color-primary-disabled: var(
+      --focus-outline-color
+    ) !important;
     --button-text-color-primary: oklch(100% 0 0) !important;
     --border-color: oklch(52.1% 0 0 / 0.2) !important;
+    --separator-color: oklch(52.1% 0 0 / 0.2) !important;
     --button-background-color-hover: var(--bg1) !important;
     --button-background-color-active: var(--bg2) !important;
     --button-border-color: transparent !important;
@@ -81,6 +84,10 @@
     --border-radius-medium: 12px !important;
     --text-color: light-dark(oklch(0% 0 0), oklch(100% 0 0)) !important;
     --color-gray-05: oklch(100% 0 0) !important;
+    --toolbarbutton-icon-fill: light-dark(
+      oklch(0% 0 0),
+      oklch(100% 0 0)
+    ) !important;
     @media not -moz-pref("gwt.atbc") {
       --in-content-page-background: light-dark(
         oklch(100% 0 0),
@@ -110,6 +117,11 @@
       oklch(39.4% 0 0 / 0.15),
       oklch(73.8% 0 0 / 0.2)
     ) !important;
+    --background-color-box: transparent !important;
+    --text-secondary-color: light-dark(
+      oklch(0% 0 0),
+      oklch(100% 0 0)
+    ) !important;
   }
 
   :root[dialogroot] {
@@ -125,6 +137,10 @@
     --panel-item-button-border-radius: 8px !important;
   }
 
+  moz-message-bar {
+    display: none !important;
+  }
+
   .select-wrapper,
   .button-background,
   sidebar-tab-row {
@@ -135,7 +151,8 @@
     [type="primary"],
     [type="icon ghost"],
     [type="destructive"],
-    [type="ghost"]
+    [type="ghost"],
+    [type="muted"]
   ) {
     background-color: var(--bg1) !important;
     button:hover > & {
@@ -165,6 +182,14 @@
   menupopup {
     appearance: menupopup !important;
     --panel-border-color: transparent !important;
+  }
+
+  #textbox-contextmenu {
+    --panel-background-color: light-dark(
+      oklch(100% 0 0),
+      oklch(27.7% 0 0)
+    ) !important;
+    border-radius: 8px !important;
   }
 
   .toggle-button {
@@ -253,6 +278,17 @@
     }
   }
 
+  @keyframes panel-in {
+    0% {
+      transform: translateY(-30px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
   @media (prefers-color-scheme: dark) {
     :root {
       --text-color-accent-primary-selected: oklch(100% 0 0) !important;
@@ -309,7 +345,21 @@
     }
   }
 
-  @-moz-document regexp(".*\\.pdf") {
+  @-moz-document regexp(".*\\.pdf.*") {
+    #viewerContainer {
+      inset: 0 !important;
+      .pdfViewer {
+        margin-top: 32px !important;
+      }
+    }
+    .newBadge {
+      display: none;
+    }
+    .popupMenu {
+      background: var(--bg4) !important;
+      backdrop-filter: var(--bf2) !important;
+      border-radius: 12px !important;
+    }
     .editToolbar {
       --editor-toolbar-fg-color: light-dark(
         oklch(0% 0 0),
@@ -335,6 +385,14 @@
     }
     #viewsManager {
       --header-bg: transparent !important;
+      position: fixed !important;
+      inset-block: 46px 9px !important;
+      inset-inline: 6px auto !important;
+      height: auto !important;
+      background-color: var(--bg4) !important;
+      backdrop-filter: var(--bf2) !important;
+      animation: panel-in 0.35s !important;
+      transition: none !important;
     }
     #viewsManager,
     .doorHangerRight,
@@ -381,14 +439,14 @@
         &:hover {
           background-color: light-dark(
             oklch(39.4% 0 0 / 0.1),
-            oklch(73.8% 0 0 / 0.2)
+            oklch(100% 0 0 / 0.2)
           ) !important;
         }
         &[open],
         &:hover:active {
           background-color: light-dark(
             oklch(39.4% 0 0 / 0.15),
-            oklch(73.8% 0 0 / 0.3)
+            oklch(100% 0 0 / 0.3)
           ) !important;
         }
       }
@@ -402,13 +460,13 @@
       &:hover {
         background-color: light-dark(
           oklch(39.4% 0 0 / 0.05),
-          oklch(73.8% 0 0 / 0.1)
+          oklch(100% 0 0 / 0.1)
         ) !important;
       }
       > select {
         background-color: light-dark(
           oklch(39.4% 0 0 / 0.15),
-          oklch(73.8% 0 0 / 0.3)
+          oklch(100% 0 0 / 0.3)
         ) !important;
       }
     }
@@ -416,7 +474,7 @@
       border: none !important;
       background-color: light-dark(
         oklch(39.4% 0 0 / 0.1),
-        oklch(73.8% 0 0 / 0.2)
+        oklch(100% 0 0 / 0.2)
       ) !important;
     }
     #editorCommentsSidebar {
@@ -425,7 +483,7 @@
           & .sidebarComment {
             background-color: light-dark(
               oklch(39.4% 0 0 / 0.05),
-              oklch(73.8% 0 0 / 0.2)
+              oklch(100% 0 0 / 0.2)
             ) !important;
             border-color: transparent !important;
           }
@@ -436,13 +494,13 @@
           &:hover {
             background-color: light-dark(
               oklch(39.4% 0 0 / 0.1),
-              oklch(73.8% 0 0 / 0.2)
+              oklch(100% 0 0 / 0.2)
             ) !important;
           }
           &:active {
             background-color: light-dark(
               oklch(39.4% 0 0 / 0.15),
-              oklch(73.8% 0 0 / 0.3)
+              oklch(100% 0 0 / 0.3)
             ) !important;
           }
         }
@@ -457,7 +515,7 @@
         & #addSignatureImageContainer {
           background-color: light-dark(
             oklch(39.4% 0 0 / 0.1),
-            oklch(73.8% 0 0 / 0.2)
+            oklch(100% 0 0 / 0.2)
           ) !important;
           border-color: transparent !important;
         }
@@ -470,12 +528,12 @@
             border: none !important;
             background-color: light-dark(
               oklch(39.4% 0 0 / 0.1),
-              oklch(73.8% 0 0 / 0.2)
+              oklch(100% 0 0 / 0.2)
             ) !important;
             &:hover {
               background-color: light-dark(
                 oklch(39.4% 0 0 / 0.2),
-                oklch(73.8% 0 0 / 0.3)
+                oklch(100% 0 0 / 0.3)
               ) !important;
             }
           }
@@ -498,14 +556,14 @@
               border-radius: 50px !important;
               background-color: light-dark(
                 oklch(39.4% 0 0 / 0.1),
-                oklch(73.8% 0 0 / 0.2)
+                oklch(100% 0 0 / 0.2)
               ) !important;
               outline: none !important;
             }
             &:active {
               background-color: light-dark(
                 oklch(39.4% 0 0 / 0.15),
-                oklch(73.8% 0 0 / 0.3)
+                oklch(100% 0 0 / 0.3)
               ) !important;
             }
           }
@@ -552,14 +610,7 @@
         oklch(23.8% 0 197)
       ) !important;
     }
-    #viewsManager,
-    #toolbarContainer {
-      background-color: light-dark(
-        oklch(100% 0 0),
-        oklch(27.7% 0 0)
-      ) !important;
-      border: none !important;
-    }
+    #editorUndoBar,
     #editorCommentsSidebar,
     #secondaryToolbar,
     .doorHangerRight,
@@ -570,7 +621,9 @@
     dialog,
     .doorHangerRight,
     #viewsManager,
-    #editorCommentsSidebar {
+    #editorCommentsSidebar,
+    .editToolbar,
+    #editorUndoBar {
       box-shadow:
         0 5px 15px oklch(0% 0 0 / 0.2),
         inset 0 0 0 0.5px oklch(0% 0 0 / 0.28),
@@ -580,12 +633,16 @@
         box-shadow:
           0 5px 15px oklch(0% 0 0 / 0.35),
           inset 0 0 0 1px oklch(100% 0 0 / 0.15),
-          0 0 0 1px oklch(0% 0 0 / 0.8) !important;
+          0 0 0 1px oklch(0% 0 0 / 0.5) !important;
       }
     }
-    dialog::backdrop {
-      background-color: transparent !important;
+    dialog {
+      animation: panel-grow 0.25s !important;
+      &::backdrop {
+        background-color: transparent !important;
+      }
     }
+    #editorUndoBar,
     #secondaryToolbar,
     #editorCommentsSidebar,
     #editorSignatureParamsToolbar,
@@ -597,9 +654,108 @@
     .commentPopup {
       backdrop-filter: var(--bf2) !important;
     }
+    #editorCommentParamsToolbar {
+      margin-block-start: 3px !important;
+      animation: panel-in 0.25s !important;
+    }
+    #editorSignatureParamsToolbar,
+    #editorHighlightParamsToolbar,
+    #editorFreeTextParamsToolbar,
+    #editorInkParamsToolbar,
+    #editorStampParamsToolbar,
+    #secondaryToolbar {
+      margin-block-start: 5px !important;
+      animation: panel-in 0.25s !important;
+    }
+    #toolbarContainer {
+      background-color: light-dark(
+        oklch(100% 0 0),
+        oklch(23.8% 0 197)
+      ) !important;
+      border-bottom: 1px solid
+        light-dark(oklch(0% 0 0 / 0.1), oklch(100% 0 0 / 0.1)) !important;
+      box-shadow: none !important;
+    }
+    .secondaryButton {
+      --button-secondary-bg-color: light-dark(
+        oklch(39.4% 0 0 / 0.12),
+        oklch(100% 0 0 / 0.25)
+      ) !important;
+      --button-secondary-hover-bg-color: light-dark(
+        oklch(39.4% 0 0 / 0.1),
+        oklch(100% 0 0 / 0.3)
+      ) !important;
+      --button-secondary-active-bg-color: light-dark(
+        oklch(39.4% 0 0 / 0.15),
+        oklch(100% 0 0 / 0.2)
+      ) !important;
+    }
+    .commentPopup,
+    .divider {
+      --divider-color: var(--border-color) !important;
+    }
+    #viewsManager {
+      & #viewsManagerHeader {
+        & #viewsManagerStatus {
+          & #viewsManagerStatusAction {
+            & #viewsManagerStatusActionLabelContainer > button {
+              background-color: oklch(100% 0 0) !important;
+              border-radius: 6px !important;
+              &::before {
+                border-radius: 4px !important;
+              }
+            }
+          }
+        }
+      }
+    }
+    #addSignatureTypeInput::placeholder {
+      opacity: 0.4;
+    }
+    #editorUndoBar {
+      --message-bar-icon-color: AccentColor !important;
+      #editorUndoBarUndoButton {
+        border: none !important;
+      }
+    }
+    input[type="checkbox"]:not(.reveal-password-checkbox) {
+      appearance: none !important;
+      background-color: light-dark(
+        oklch(39.4% 0 0 / 0.12),
+        oklch(73.8% 0 0 / 0.15)
+      ) !important;
+      border-radius: 4px !important;
+      border: none !important;
+      &:checked {
+        background-color: light-dark(
+          AccentColor,
+          color-mix(in oklch, AccentColor 90%, oklch(0% 0 0))
+        ) !important;
+        background-image: url("chrome://devtools/skin/images/check.svg") !important;
+        background-size: 14px;
+        background-repeat: no-repeat;
+        background-position: center;
+        -moz-context-properties: fill, stroke;
+        fill: oklch(100% 0 0);
+        stroke: oklch(100% 0 0);
+        border: none !important;
+        &:hover {
+          background-color: light-dark(
+            color-mix(in oklch, AccentColor 90%, oklch(100% 0 0)),
+            color-mix(in oklch, AccentColor 80%, oklch(100% 0 0))
+          ) !important;
+        }
+        &:hover:active {
+          background-color: light-dark(
+            color-mix(in oklch, AccentColor 90%, oklch(0% 0 0)),
+            color-mix(in oklch, AccentColor 80%, oklch(0% 0 0))
+          ) !important;
+        }
+      }
+    }
   }
 
-  @-moz-document url-prefix("about:"), regexp("chrome:\/\/(?!devtools).*"), regexp(".*\\.pdf") {
+  @-moz-document url-prefix("about:"), regexp("chrome:\/\/(?!devtools).*") {
     input[type="search"] {
       background-color: light-dark(
         oklch(45% 0 0 / 0.1),
